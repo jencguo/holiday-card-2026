@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas — From Sean, Jen, and Nelly Guo</title>
+  <meta property="og:title" content="Merry Christmas — From Sean, Jen, and Nelly Guo" />
+  <meta property="og:description" content="Tap the glowing outlines on our 2026 holiday card to open our year-in-review updates!" />
+  <meta property="og:image" content="images/card_preview.png" />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --linen-bg: #E9E2D6;
+      --paper: #FAF7F0;
+      --sage-dark: #2F493C;
+      --sage: #587264;
+      --sage-muted: #6C7D74;
+      --terracotta: #CC5B47;
+      --terracotta-soft: #D9725E;
+      --gold: #C8963E;
+      --espresso: #2D2621;
+      --muted: #70665E;
+    }
+
+    /* Warm woven linen backdrop like flat-lay stationery */
+    body {
+      font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+      background-color: var(--linen-bg);
+      color: var(--espresso);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(120, 102, 84, 0.035) 0px,
+          rgba(120, 102, 84, 0.035) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(120, 102, 84, 0.035) 0px,
+          rgba(120, 102, 84, 0.035) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        radial-gradient(circle at 50% 20%, rgba(255, 252, 245, 0.4), transparent 70%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    }
+
+    /* Printed botanical watercolor holiday card */
+    .botanical-card {
+      position: relative;
+      background-color: var(--paper);
+      border-radius: 3px;
+      box-shadow:
+        0 20px 48px -12px rgba(45, 36, 28, 0.24),
+        0 4px 12px rgba(45, 36, 28, 0.1),
+        0 0 0 1px rgba(180, 165, 145, 0.35);
+      overflow: hidden;
+    }
+
+    .botanical-border-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    /* Inner hand-painted terracotta-red brushstroke frame around photo */
+    .terracotta-photo-frame {
+      position: relative;
+      padding: 10px;
+      background: transparent;
+    }
+
+    .painted-frame-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+      overflow: visible;
+    }
+
+    /* Soft, feathered glowing SVG object outlines */
+    .hotspot-shape-group {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .hotspot-outline-halo {
+      fill: transparent;
+      stroke: rgba(255, 222, 118, 0.9);
+      stroke-width: 30;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      filter: url(#soft-feather-hover);
+      animation: outlineHaloBreathe 2.6s ease-in-out infinite;
+      transition: stroke 0.28s ease, stroke-width 0.28s ease, opacity 0.28s ease;
+    }
+
+    .hotspot-outline-core {
+      fill: rgba(255, 245, 214, 0.02);
+      stroke: rgba(255, 248, 218, 0.9);
+      stroke-width: 11;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      filter: url(#soft-feather-inner);
+      transition: fill 0.28s ease, stroke 0.28s ease, stroke-width 0.28s ease, opacity 0.28s ease;
+    }
+
+    .hotspot-shape-group:hover .hotspot-outline-halo,
+    .hotspot-shape-group:focus-visible .hotspot-outline-halo {
+      animation: none;
+      opacity: 1;
+      stroke: rgba(255, 232, 138, 1);
+      stroke-width: 32;
+      filter: url(#soft-feather-hover);
+    }
+
+    .hotspot-shape-group:hover .hotspot-outline-core,
+    .hotspot-shape-group:focus-visible .hotspot-outline-core {
+      fill: rgba(255, 246, 212, 0.14);
+      stroke: #FFFDF2;
+      stroke-width: 10.5;
+    }
+
+    /* Discovered state: whisper-soft golden glow + corner check badge */
+    .hotspot-shape-group.discovered .hotspot-outline-halo {
+      animation: none;
+      opacity: 0.25;
+      stroke: rgba(242, 207, 126, 0.48);
+      stroke-width: 14;
+    }
+
+    .hotspot-shape-group.discovered .hotspot-outline-core {
+      fill: transparent;
+      stroke: rgba(242, 207, 126, 0.42);
+      stroke-width: 4.5;
+    }
+
+    .hotspot-shape-group.discovered:hover .hotspot-outline-halo,
+    .hotspot-shape-group.discovered:focus-visible .hotspot-outline-halo {
+      opacity: 0.95;
+      stroke: rgba(255, 228, 148, 0.88);
+      stroke-width: 24;
+      filter: url(#soft-feather-hover);
+    }
+
+    .hotspot-shape-group.discovered:hover .hotspot-outline-core,
+    .hotspot-shape-group.discovered:focus-visible .hotspot-outline-core {
+      fill: rgba(255, 244, 208, 0.1);
+      stroke: rgba(255, 251, 235, 0.92);
+      stroke-width: 7.5;
+    }
+
+    @keyframes outlineHaloBreathe {
+      0%, 100% {
+        opacity: 0.72;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* Floating HTML tooltip anchored to hovered object */
+    #outline-tooltip {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      background: rgba(47, 73, 60, 0.95);
+      color: #FAF7F0;
+      padding: 5px 13px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      border: 1px solid rgba(242, 207, 126, 0.55);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+      z-index: 25;
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    #outline-tooltip.visible {
+      opacity: 1;
+    }
+
+    #outline-tooltip.below {
+      transform: translate(-50%, 0);
+    }
+
+    /* Subtle corner checkmark badge for discovered objects */
+    .corner-check-badge {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #4A6A59 0%, #2F493C 100%);
+      border: 1.5px solid #FAF7F0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Smooth modal transition */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    /* Stationery pop-up card styling */
+    .stationery-modal-card {
+      background-color: var(--paper);
+      border-radius: 4px;
+      box-shadow:
+        0 24px 56px -12px rgba(31, 26, 23, 0.34),
+        0 6px 18px rgba(31, 26, 23, 0.14),
+        0 0 0 1px rgba(180, 165, 145, 0.45);
+    }
+
+    .modal-sprig-tl {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 96px;
+      height: 96px;
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0.92;
+    }
+
+    .modal-sprig-br {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 96px;
+      height: 96px;
+      transform: rotate(180deg);
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0.92;
+    }
+
+    .photo-sprig-corner {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      width: 72px;
+      height: 72px;
+      pointer-events: none;
+      z-index: 30;
+      opacity: 0.95;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#CC5B47]/20">
+  <!-- MAIN HOLIDAY CARD PAGE -->
+  <div id="main-app" class="relative z-10 max-w-[42rem] mx-auto px-4 sm:px-6 py-7 sm:py-10">
+    <!-- Printed Botanical Holiday Card -->
+    <main>
+      <div class="botanical-card">
+        <!-- Hand-painted watercolor botanical border -->
+        <img
+          src="images/botanical_border.jpg"
+          alt=""
+          aria-hidden="true"
+          class="botanical-border-img"
+        />
+
+        <!-- Card Interior Content (sits cleanly inside painted border) -->
+        <div class="relative z-10 px-[15.5%] pt-[13%] pb-[13.5%]">
+          <!-- Hand-painted organic terracotta brushstroke photo frame -->
+          <div class="terracotta-photo-frame">
+            <svg class="painted-frame-svg" viewBox="0 0 400 454" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <filter id="brush-texture" x="-5%" y="-5%" width="110%" height="110%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="7" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.9" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+              </defs>
+              <g filter="url(#brush-texture)" fill="none" stroke="#D15A45" stroke-linecap="round" opacity="0.88">
+                <!-- Top brushstroke (organic slight arch & tapered width) -->
+                <path d="M 8 4.8 C 95 2.6, 210 5.4, 310 3.4 C 348 2.8, 376 4.4, 392 4.2" stroke-width="3.2" />
+                <path d="M 18 5.2 C 130 4.0, 260 4.8, 384 4.1" stroke-width="1.4" opacity="0.55" />
+                <!-- Right brushstroke -->
+                <path d="M 395.4 10 C 397.0 115, 394.5 235, 396.3 350 C 397.0 398, 395.2 428, 395.8 444" stroke-width="2.6" />
+                <!-- Bottom brushstroke -->
+                <path d="M 391 449.2 C 305 451.2, 195 448.6, 92 450.5 C 52 451.1, 24 449.4, 9 449.8" stroke-width="3.1" />
+                <path d="M 380 449.0 C 265 450.2, 140 449.2, 18 449.6" stroke-width="1.3" opacity="0.5" />
+                <!-- Left brushstroke -->
+                <path d="M 4.6 443 C 3.2 338, 5.6 220, 3.8 108 C 3.2 62, 4.8 28, 4.4 11" stroke-width="2.6" />
+              </g>
+            </svg>
+            <div id="photo-stage" class="relative w-full overflow-hidden bg-[#2B211C] select-none">
+              <img
+                id="hero-photo"
+                src="images/family_photo.jpg"
+                alt="Sean, Jen, and Nelly in front of the Christmas tree and fireplace"
+                class="block w-full h-auto max-w-full"
+              />
+
+              <!-- Soft feathered glowing SVG outlines matched to exact natural photo dimensions -->
+              <svg
+                id="hotspots-svg"
+                viewBox="0 0 1360 1544"
+                preserveAspectRatio="xMidYMid meet"
+                class="absolute inset-0 w-full h-full z-10"
+                aria-label="Interactive holiday photo hotspots"
+              >
+                <defs>
+                  <filter id="soft-feather-outer" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="18" />
+                  </filter>
+                  <filter id="soft-feather-inner" x="-25%" y="-25%" width="150%" height="150%">
+                    <feGaussianBlur stdDeviation="6.2" />
+                  </filter>
+                  <filter id="soft-feather-hover" x="-35%" y="-35%" width="170%" height="170%">
+                    <feGaussianBlur stdDeviation="22" result="wide" />
+                    <feGaussianBlur stdDeviation="10" result="mid" />
+                    <feMerge>
+                      <feMergeNode in="wide" />
+                      <feMergeNode in="mid" />
+                    </feMerge>
+                  </filter>
+                </defs>
+                <g id="hotspots-shapes-layer"></g>
+              </svg>
+
+              <!-- Subtle corner checkmarks for discovered objects -->
+              <div id="discovered-badges-layer" class="absolute inset-0 pointer-events-none z-20"></div>
+
+              <!-- Floating hover tooltip -->
+              <div id="outline-tooltip" role="tooltip" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Classic Stationery Greeting Below Photo -->
+          <header class="mt-5 sm:mt-6 text-center">
+            <h1 id="card-title" class="font-serif-display uppercase text-sm sm:text-[1.1rem] font-medium tracking-[0.26em] text-[#CC5B47] leading-snug">
+              Merry Christmas
+            </h1>
+            <p id="card-signoff" class="mt-1.5 italic text-xs sm:text-sm text-[#6C7D74]">
+              From Sean, Jen, and Nelly Guo
+            </p>
+          </header>
+        </div>
+      </div>
+
+      <!-- Slim Discovery Counter (below card) -->
+      <section aria-label="Discovery progress" class="mt-5 px-1">
+        <div class="flex items-center justify-between text-xs text-[#5F564F] mb-1.5">
+          <span id="progress-label" class="font-medium text-[#2F493C]">0 / 5 discovered</span>
+          <span id="progress-status" class="italic">Tap the glowing outlines</span>
+        </div>
+        <div class="h-1.5 w-full rounded-full bg-[#D8CFC1] overflow-hidden">
+          <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#CC5B47] to-[#587264] transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </section>
+
+      <!-- Final Unlocked Banner (appears once all 5 are found) -->
+      <div id="final-unlock-banner" class="hidden mt-5 rounded-2xl bg-[#FAF7F0] p-6 text-center shadow-lg border border-[#CC5B47]/35">
+        <p class="font-serif-display text-2xl font-medium text-[#2F493C] mb-3">You found all 5 updates!</p>
+        <button
+          id="open-final-note-btn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-full bg-[#2F493C] px-6 py-2.5 text-sm font-medium text-[#FAF7F0] hover:bg-[#3F6150] active:scale-[0.98] transition cursor-pointer shadow-sm"
+        >
+          <span>Open Final Holiday Note</span>
+          <span aria-hidden="true">✨</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Minimal Footer Control -->
+    <footer class="mt-5 flex items-center justify-center text-xs text-[#7C7269]">
+      <button
+        id="reset-progress-btn"
+        type="button"
+        class="hover:text-[#2F493C] transition cursor-pointer"
+      >
+        Reset
+      </button>
+    </footer>
+  </div>
+
+  <!-- UPDATE POP-UP MODAL (Matching Botanical Stationery Card) -->
+  <div id="update-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1F1A17]/60 backdrop-blur-xs opacity-0" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="update-modal-card" class="modal-card stationery-modal-card relative w-full max-w-lg max-h-[90vh] overflow-y-auto transform scale-95 opacity-0">
+      <!-- Modal Header (Centered Title) -->
+      <div class="relative z-10 px-12 pt-6 pb-3 text-center">
+        <h2 id="modal-title" class="font-serif-display uppercase text-lg sm:text-xl font-medium tracking-[0.18em] text-[#CC5B47]"></h2>
+        <button
+          id="modal-close-btn"
+          type="button"
+          class="absolute right-4 top-4 rounded-full p-2 text-[#6C7D74] hover:bg-[#EFEAE0] hover:text-[#2D2621] transition cursor-pointer"
+          aria-label="Close update"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Photo Gallery (1-3 Photos) inside matching hand-painted terracotta frame + corner sprig -->
+      <div class="px-7 pt-2">
+        <div class="relative terracotta-photo-frame">
+          <!-- Matching corner botanical sprig tucked on the photo card -->
+          <img src="images/corner_sprig.png" alt="" aria-hidden="true" class="photo-sprig-corner" />
+
+          <!-- Hand-painted organic terracotta brushstroke outline -->
+          <svg class="painted-frame-svg" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+            <g filter="url(#brush-texture)" fill="none" stroke="#D15A45" stroke-linecap="round" opacity="0.86">
+              <path d="M 8 4.4 C 105 2.4, 225 5.2, 320 3.2 C 356 2.6, 380 4.2, 392 4.0" stroke-width="2.8" />
+              <path d="M 395.5 9 C 397.0 95, 394.6 190, 396.2 291" stroke-width="2.4" />
+              <path d="M 391 295.6 C 295 297.4, 185 294.8, 86 296.6 C 48 297.2, 22 295.6, 9 296.0" stroke-width="2.8" />
+              <path d="M 4.5 290 C 3.2 205, 5.5 110, 4.2 10" stroke-width="2.4" />
+            </g>
+          </svg>
+
+          <div class="relative overflow-hidden bg-[#F2EDE2]">
+            <div id="carousel-viewport" class="relative aspect-[4/3] w-full flex items-center justify-center overflow-hidden">
+              <!-- Slide content rendered here -->
+            </div>
+
+            <!-- Prev / Next Arrows -->
+            <button
+              id="carousel-prev"
+              type="button"
+              class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#FAF7F0]/90 text-[#2F493C] shadow-sm border border-[#587264]/20 flex items-center justify-center hover:bg-white transition cursor-pointer"
+              aria-label="Previous photo"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button
+              id="carousel-next"
+              type="button"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#FAF7F0]/90 text-[#2F493C] shadow-sm border border-[#587264]/20 flex items-center justify-center hover:bg-white transition cursor-pointer"
+              aria-label="Next photo"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+
+            <!-- Photo counter badge -->
+            <span id="carousel-counter" class="absolute top-2.5 right-2.5 rounded-full bg-[#FAF7F0]/88 text-[#2F493C] text-xs font-medium px-2.5 py-0.5 border border-[#587264]/20">
+              1 / 3
+            </span>
+          </div>
+        </div>
+
+        <!-- Caption (2026 Travels only) & Dots -->
+        <div id="carousel-meta" class="mt-3 flex items-center justify-between gap-3 px-1">
+          <p id="carousel-caption" class="text-sm italic text-[#6C7D74]"></p>
+          <div id="carousel-dots" class="flex items-center gap-1.5 shrink-0"></div>
+        </div>
+      </div>
+
+      <!-- Update Body Text -->
+      <div class="px-7 py-5">
+        <div id="modal-body" class="text-base sm:text-[17px] leading-relaxed text-[#2D2621] space-y-3"></div>
+      </div>
+
+      <!-- Modal Footer Navigation -->
+      <div class="flex items-center justify-center px-7 py-4 border-t border-[#CC5B47]/15">
+        <button
+          id="modal-done-btn"
+          type="button"
+          class="text-sm italic text-[#6C7D74] hover:text-[#2D2621] transition cursor-pointer"
+        >
+          Back to card
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL UNLOCKED NOTE MODAL -->
+  <div id="final-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1F1A17]/65 backdrop-blur-xs opacity-0" role="dialog" aria-modal="true" aria-labelledby="final-modal-title">
+    <div id="final-modal-card" class="modal-card stationery-modal-card relative w-full max-w-md p-9 sm:p-11 text-center transform scale-95 opacity-0 overflow-hidden">
+      <img src="images/corner_sprig.png" alt="" aria-hidden="true" class="modal-sprig-tl" />
+      <img src="images/corner_sprig.png" alt="" aria-hidden="true" class="modal-sprig-br" />
+      <div class="relative z-10">
+        <h2 id="final-modal-title" class="font-serif-display uppercase text-xl sm:text-2xl font-medium tracking-[0.22em] text-[#CC5B47] mb-4">Merry Christmas</h2>
+        <p id="final-note-text" class="text-base sm:text-[17px] leading-relaxed text-[#2D2621] mb-5"></p>
+        <p id="final-note-signoff" class="italic text-base text-[#6C7D74] mb-6"></p>
+        <button
+          id="final-modal-close-btn"
+          type="button"
+          class="rounded-full bg-[#2F493C] px-6 py-2 text-sm font-medium text-[#FAF7F0] hover:bg-[#3F6150] transition cursor-pointer"
+        >
+          Back to Card
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       EASY CUSTOMIZATION CONFIG (Edit this section before pushing to GitHub!)
+       ========================================================================= */
+    const CARD_CONFIG = {
+      title: "Merry Christmas",
+      signoff: "From Sean, Jen, and Nelly Guo",
+      finalNote:
+        "Wishing you a cozy holiday season and a joyful start to 2027! We’re so grateful for every laugh, meal, and adventure we shared with you this year—and we can’t wait to catch up soon.",
+      hotspots: [
+        {
+          id: "travel",
+          label: "Our Honeymoon",
+          title: "Our Honeymoon",
+          showCaption: true,
+          shape: {
+            type: "path",
+            d: "M 76 68 L 588 189 Q 622 197 620 232 L 603 476 Q 601 511 566 507 L 90 451 Q 56 447 54 412 L 45 98 Q 44 60 76 68 Z"
+          },
+          tooltip: { x: 24.5, y: 34.3, below: true },
+          badge: { x: 45.4, y: 12.9 },
+          body: [
+            "Eighteen months after our wedding, we finally went on our honeymoon! This belated celebration brought us to the legendary canals of Venice, the ancient ruins of Rome, and the Lizzie McGuire fountain of every millennial girl’s dream."
+          ],
+          photos: [
+            {
+              src: "images/honeymoon_venice.jpg",
+              caption: "Cruising the legendary canals of Venice"
+            },
+            {
+              src: "images/honeymoon_rome.jpg",
+              caption: "Exploring the ancient ruins of Rome"
+            },
+            {
+              src: "images/honeymoon_trevi.jpg",
+              caption: "Trevi Fountain — the Lizzie McGuire dream"
+            }
+          ]
+        },
+        {
+          id: "sean",
+          label: "Sean’s 2026",
+          title: "Sean",
+          shape: {
+            type: "path",
+            d: "M 164 562 C 194 574 226 592 250 610 C 254 614 252 622 246 632 C 232 654 206 694 195 724 C 190 744 202 774 201 798 C 200 818 184 830 166 828 C 144 826 122 792 110 758 C 103 736 108 708 118 674 C 128 640 144 590 155 568 C 157 563 160 560 164 562 Z"
+          },
+          tooltip: { x: 13.5, y: 35.0, below: false },
+          badge: { x: 18.4, y: 39.5 },
+          body: [
+            "Sean reached his one year work anniversary and is settling into his new role as dog dad."
+          ],
+          photos: [
+            {
+              src: "images/sean_01.jpg",
+              caption: "Sean and Nelly"
+            }
+          ]
+        },
+        {
+          id: "nelly",
+          label: "Meet Nelly",
+          title: "Nelly",
+          showCaption: true,
+          shape: {
+            type: "path",
+            d: "M 346 572 C 378 586 412 604 436 622 C 441 626 438 635 431 646 C 414 672 392 708 384 736 C 379 756 392 782 390 802 C 388 821 372 830 354 824 C 334 816 314 780 306 748 C 301 726 308 698 318 666 C 326 634 334 596 339 577 C 340 572 343 570 346 572 Z"
+          },
+          tooltip: { x: 28.0, y: 35.8, below: false },
+          badge: { x: 32.0, y: 40.3 },
+          body: [
+            "We brought home sweet little Nelly, a 3 year-old maltipoo, who was found wandering the streets of San Jose. At home, she’s our constant shadow, following us from room to room. Outside, she’s a social butterfly, making us lots of doggy parent friends in our new neighborhood."
+          ],
+          photos: [
+            {
+              src: "images/nelly_car.jpg",
+              caption: "Feeling timid during the car ride to her new home"
+            },
+            {
+              src: "images/nelly_park.jpg",
+              caption: "Feeling playful and confident exploring the nearby parks"
+            }
+          ]
+        },
+        {
+          id: "jen",
+          label: "Jen’s 2026",
+          title: "Jen",
+          shape: {
+            type: "path",
+            d: "M 536 584 C 562 596 592 612 610 628 C 614 632 612 640 605 650 C 590 676 570 710 562 738 C 558 756 568 778 566 798 C 564 815 548 823 530 815 C 510 806 488 772 480 742 C 475 722 486 692 500 660 C 512 630 524 600 530 588 C 532 584 534 583 536 584 Z"
+          },
+          tooltip: { x: 41.5, y: 36.5, below: false },
+          badge: { x: 44.8, y: 40.8 },
+          body: [
+            "Jen graduated from Stanford, finished her first triathlon, and is now back to the corporate grind on the Google Cloud team."
+          ],
+          photos: [
+            {
+              src: "images/jen_graduation.jpg",
+              caption: "Stanford graduation"
+            },
+            {
+              src: "images/jen_triathlon.jpg",
+              caption: "First triathlon finish!"
+            }
+          ]
+        },
+        {
+          id: "home",
+          label: "Our New Home",
+          title: "Home",
+          shape: {
+            type: "path",
+            d: "M 1046 1121 L 1064 1121 Q 1082 1121 1082 1103 L 1082 1095 Q 1082 1075 1102 1075 L 1170 1075 Q 1190 1075 1190 1095 L 1190 1110 Q 1190 1128 1204 1128 Q 1214 1128 1214 1148 L 1214 1244 Q 1214 1268 1190 1267 L 1047 1262 Q 1023 1261 1023 1237 L 1023 1144 Q 1023 1121 1046 1121 Z"
+          },
+          tooltip: { x: 82.0, y: 68.4, below: false },
+          badge: { x: 89.0, y: 73.0 },
+          body: [
+            "After 5 years of living in grad school dorms, we’ve finally moved off-campus! Please come visit us in our new home in San Mateo — only ~15 mins from SFO ;)"
+          ],
+          photos: [
+            {
+              src: "images/home_san_mateo.jpg",
+              caption: "Our new San Mateo home!"
+            }
+          ]
+        }
+      ]
+    };
+
+    /* =========================================================================
+       APP STATE & STORAGE HELPERS
+       ========================================================================= */
+    const STORAGE_FOUND_KEY = "guo_holiday_card_2026_found";
+    const SVG_NS = "http://www.w3.org/2000/svg";
+
+    let discoveredIds = new Set();
+    let activeSpotId = null;
+    let activeSlideIndex = 0;
+    let hasCelebrated = false;
+
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function safeRemoveStorage(key) {
+      try {
+        window.localStorage.removeItem(key);
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    /* =========================================================================
+       COZY PLACEHOLDER ARTWORK FOR PHOTO SLOTS
+       ========================================================================= */
+    function buildPlaceholderPhotoMarkup(photo) {
+      const palettes = {
+        travel: { bg1: "#F4F1E8", bg2: "#E6E9E1", accent: "#587264", icon: "✈" },
+        mountain: { bg1: "#F5F2EA", bg2: "#E5EAE8", accent: "#4A6258", icon: "⛰" },
+        village: { bg1: "#F8F3EB", bg2: "#F2E4DC", accent: "#CC5B47", icon: "✨" },
+        cozy: { bg1: "#F7F2E8", bg2: "#ECE3D5", accent: "#8C6348", icon: "☕" },
+        pine: { bg1: "#F3F2EA", bg2: "#E3EAE2", accent: "#3F5E4D", icon: "🌲" },
+        pup: { bg1: "#F9F3EC", bg2: "#F3E5DE", accent: "#CC5B47", icon: "🐾" },
+        festive: { bg1: "#F8F3EB", bg2: "#F1E3DC", accent: "#CC5B47", icon: "🎁" }
+      };
+      const p = palettes[photo.theme] || palettes.cozy;
+
+      return `
+        <div class="w-full h-full flex flex-col items-center justify-center p-7 text-center relative"
+             style="background: radial-gradient(circle at 35% 30%, ${p.bg1}, ${p.bg2});">
+          <div class="w-12 h-12 rounded-full bg-[#FAF7F0]/85 border border-[#CC5B47]/25 flex items-center justify-center text-xl mb-3 shadow-xs">
+            <span aria-hidden="true">${p.icon}</span>
+          </div>
+          <p class="text-[11px] uppercase tracking-[0.22em] font-medium mb-1.5" style="color: ${p.accent}">
+            ${photo.badge || "Photo Placeholder"}
+          </p>
+          <p class="font-serif-display italic text-lg sm:text-xl text-[#2F493C] max-w-xs leading-snug">
+            ${photo.caption}
+          </p>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       RENDERING: SOFT FEATHERED SVG OUTLINES, TOOLTIPS, BADGES & PROGRESS
+       ========================================================================= */
+    function createSvgShapeEl(shape, className) {
+      let el;
+      if (shape.type === "ellipse") {
+        el = document.createElementNS(SVG_NS, "ellipse");
+        el.setAttribute("cx", String(shape.cx));
+        el.setAttribute("cy", String(shape.cy));
+        el.setAttribute("rx", String(shape.rx));
+        el.setAttribute("ry", String(shape.ry));
+      } else if (shape.type === "path") {
+        el = document.createElementNS(SVG_NS, "path");
+        el.setAttribute("d", shape.d);
+      } else {
+        el = document.createElementNS(SVG_NS, "polygon");
+        el.setAttribute("points", shape.points);
+      }
+      el.setAttribute("class", className);
+      return el;
+    }
+
+    function showTooltip(spot) {
+      const tip = document.getElementById("outline-tooltip");
+      const isFound = discoveredIds.has(spot.id);
+      tip.textContent = `${spot.label}${isFound ? " ✓" : ""}`;
+      tip.style.left = spot.tooltip.x + "%";
+      tip.style.top = spot.tooltip.y + "%";
+      tip.classList.toggle("below", Boolean(spot.tooltip.below));
+      tip.classList.add("visible");
+      tip.setAttribute("aria-hidden", "false");
+    }
+
+    function hideTooltip() {
+      const tip = document.getElementById("outline-tooltip");
+      tip.classList.remove("visible");
+      tip.setAttribute("aria-hidden", "true");
+    }
+
+    function renderHotspots() {
+      const layer = document.getElementById("hotspots-shapes-layer");
+      const badgesLayer = document.getElementById("discovered-badges-layer");
+      layer.innerHTML = "";
+      badgesLayer.innerHTML = "";
+
+      CARD_CONFIG.hotspots.forEach((spot) => {
+        const isFound = discoveredIds.has(spot.id);
+        const group = document.createElementNS(SVG_NS, "g");
+        group.setAttribute("class", "hotspot-shape-group" + (isFound ? " discovered" : ""));
+        group.setAttribute("role", "button");
+        group.setAttribute("tabindex", "0");
+        group.setAttribute("aria-label", isFound ? `${spot.title} (discovered)` : "Hidden holiday update");
+
+        const halo = createSvgShapeEl(spot.shape, "hotspot-outline-halo");
+        const core = createSvgShapeEl(spot.shape, "hotspot-outline-core");
+        group.appendChild(halo);
+        group.appendChild(core);
+
+        group.addEventListener("click", () => {
+          openSpotModal(spot.id);
+        });
+        group.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openSpotModal(spot.id);
+          }
+        });
+
+        layer.appendChild(group);
+
+        if (isFound && spot.badge) {
+          const badge = document.createElement("span");
+          badge.className = "corner-check-badge";
+          badge.style.left = spot.badge.x + "%";
+          badge.style.top = spot.badge.y + "%";
+          badge.setAttribute("aria-hidden", "true");
+          badge.innerHTML = `<svg class="w-3 h-3 text-[#FAF7F0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+          badgesLayer.appendChild(badge);
+        }
+      });
+    }
+
+    function updateProgressUI(justCompleted) {
+      const total = CARD_CONFIG.hotspots.length;
+      const count = discoveredIds.size;
+      const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+
+      document.getElementById("progress-label").textContent = `${count} / ${total} discovered`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+
+      const statusEl = document.getElementById("progress-status");
+      const finalBanner = document.getElementById("final-unlock-banner");
+
+      if (count >= total) {
+        statusEl.textContent = "Final note unlocked ✨";
+        statusEl.className = "italic font-medium text-[#CC5B47]";
+        finalBanner.classList.remove("hidden");
+
+        if (justCompleted && !hasCelebrated) {
+          hasCelebrated = true;
+          triggerConfetti();
+        }
+      } else {
+        statusEl.textContent = "Tap the glowing outlines";
+        statusEl.className = "italic text-[#5F564F]";
+        finalBanner.classList.add("hidden");
+      }
+    }
+
+    function triggerConfetti() {
+      if (typeof window.confetti === "function") {
+        window.confetti({
+          particleCount: 70,
+          spread: 68,
+          origin: { y: 0.65 },
+          colors: ["#587264", "#CC5B47", "#C8963E", "#FAF7F0", "#2F493C"]
+        });
+      }
+    }
+
+    /* =========================================================================
+       UPDATE MODAL & PHOTO CAROUSEL
+       ========================================================================= */
+    function openSpotModal(spotId) {
+      const spot = CARD_CONFIG.hotspots.find((h) => h.id === spotId);
+      if (!spot) return;
+
+      const wasComplete = discoveredIds.size >= CARD_CONFIG.hotspots.length;
+      discoveredIds.add(spot.id);
+      safeSetStorage(STORAGE_FOUND_KEY, JSON.stringify(Array.from(discoveredIds)));
+      const nowComplete = discoveredIds.size >= CARD_CONFIG.hotspots.length;
+
+      activeSpotId = spot.id;
+      activeSlideIndex = 0;
+
+      renderHotspots();
+      updateProgressUI(!wasComplete && nowComplete);
+
+      document.getElementById("modal-title").textContent = spot.title;
+
+      const bodyEl = document.getElementById("modal-body");
+      bodyEl.innerHTML = spot.body.map((p) => `<p>${p}</p>`).join("");
+
+      renderCarouselSlide();
+
+      const modal = document.getElementById("update-modal");
+      const card = document.getElementById("update-modal-card");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      requestAnimationFrame(() => {
+        modal.classList.remove("opacity-0");
+        card.classList.remove("scale-95", "opacity-0");
+        card.classList.add("scale-100", "opacity-100");
+      });
+    }
+
+    function closeSpotModal() {
+      const modal = document.getElementById("update-modal");
+      const card = document.getElementById("update-modal-card");
+      modal.classList.add("opacity-0");
+      card.classList.add("scale-95", "opacity-0");
+      card.classList.remove("scale-100", "opacity-100");
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        activeSpotId = null;
+      }, 220);
+    }
+
+    function renderCarouselSlide() {
+      const spot = CARD_CONFIG.hotspots.find((h) => h.id === activeSpotId);
+      if (!spot || !spot.photos.length) return;
+
+      const photos = spot.photos;
+      const photo = photos[activeSlideIndex];
+      const viewport = document.getElementById("carousel-viewport");
+      const captionEl = document.getElementById("carousel-caption");
+      const counterEl = document.getElementById("carousel-counter");
+      const dotsEl = document.getElementById("carousel-dots");
+      const prevBtn = document.getElementById("carousel-prev");
+      const nextBtn = document.getElementById("carousel-next");
+
+      if (photo.src) {
+        viewport.innerHTML = `<img src="${photo.src}" alt="${photo.caption || spot.title}" class="w-full h-full object-contain bg-[#F4EFE4]" />`;
+      } else {
+        viewport.innerHTML = buildPlaceholderPhotoMarkup(photo);
+      }
+
+      const metaEl = document.getElementById("carousel-meta");
+      const showCaption = Boolean(spot.showCaption && photo.caption);
+      captionEl.textContent = showCaption ? photo.caption : "";
+      captionEl.classList.toggle("hidden", !showCaption);
+      metaEl.classList.toggle("justify-between", showCaption);
+      metaEl.classList.toggle("justify-center", !showCaption);
+      counterEl.textContent = `${activeSlideIndex + 1} / ${photos.length}`;
+
+      const showArrows = photos.length > 1;
+      prevBtn.classList.toggle("hidden", !showArrows);
+      nextBtn.classList.toggle("hidden", !showArrows);
+      counterEl.classList.toggle("hidden", !showArrows);
+
+      dotsEl.innerHTML = "";
+      if (showArrows) {
+        photos.forEach((_, idx) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.setAttribute("aria-label", `Go to photo ${idx + 1}`);
+          dot.className =
+            idx === activeSlideIndex
+              ? "w-5 h-2 rounded-full bg-[#2F493C] transition-all cursor-pointer"
+              : "w-2 h-2 rounded-full bg-[#CC5B47]/35 hover:bg-[#CC5B47] transition-all cursor-pointer";
+          dot.addEventListener("click", () => {
+            activeSlideIndex = idx;
+            renderCarouselSlide();
+          });
+          dotsEl.appendChild(dot);
+        });
+      }
+    }
+
+    function stepSlide(delta) {
+      const spot = CARD_CONFIG.hotspots.find((h) => h.id === activeSpotId);
+      if (!spot || spot.photos.length <= 1) return;
+      activeSlideIndex = (activeSlideIndex + delta + spot.photos.length) % spot.photos.length;
+      renderCarouselSlide();
+    }
+
+    /* =========================================================================
+       FINAL HOLIDAY NOTE MODAL
+       ========================================================================= */
+    function openFinalModal() {
+      document.getElementById("final-note-text").textContent = CARD_CONFIG.finalNote;
+      document.getElementById("final-note-signoff").textContent = CARD_CONFIG.signoff;
+
+      const modal = document.getElementById("final-modal");
+      const card = document.getElementById("final-modal-card");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      requestAnimationFrame(() => {
+        modal.classList.remove("opacity-0");
+        card.classList.remove("scale-95", "opacity-0");
+        card.classList.add("scale-100", "opacity-100");
+      });
+      triggerConfetti();
+    }
+
+    function closeFinalModal() {
+      const modal = document.getElementById("final-modal");
+      const card = document.getElementById("final-modal-card");
+      modal.classList.add("opacity-0");
+      card.classList.add("scale-95", "opacity-0");
+      card.classList.remove("scale-100", "opacity-100");
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }, 220);
+    }
+
+    /* =========================================================================
+       INITIALIZATION & EVENT LISTENERS
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("card-title").textContent = CARD_CONFIG.title;
+      document.getElementById("card-signoff").textContent = CARD_CONFIG.signoff;
+
+      const savedFound = safeGetStorage(STORAGE_FOUND_KEY);
+      if (savedFound) {
+        try {
+          const parsed = JSON.parse(savedFound);
+          if (Array.isArray(parsed)) {
+            parsed.forEach((id) => {
+              if (CARD_CONFIG.hotspots.some((h) => h.id === id)) {
+                discoveredIds.add(id);
+              }
+            });
+          }
+        } catch (e) {
+          // Ignore invalid JSON
+        }
+      }
+
+      if (discoveredIds.size >= CARD_CONFIG.hotspots.length) {
+        hasCelebrated = true;
+      }
+
+      renderHotspots();
+      updateProgressUI(false);
+
+      document.getElementById("reset-progress-btn").addEventListener("click", () => {
+        discoveredIds.clear();
+        hasCelebrated = false;
+        safeRemoveStorage(STORAGE_FOUND_KEY);
+        renderHotspots();
+        updateProgressUI(false);
+      });
+
+      document.getElementById("modal-close-btn").addEventListener("click", closeSpotModal);
+      document.getElementById("modal-done-btn").addEventListener("click", closeSpotModal);
+      document.getElementById("update-modal").addEventListener("click", (e) => {
+        if (e.target.id === "update-modal") closeSpotModal();
+      });
+
+      document.getElementById("carousel-prev").addEventListener("click", () => stepSlide(-1));
+      document.getElementById("carousel-next").addEventListener("click", () => stepSlide(1));
+
+      document.getElementById("open-final-note-btn").addEventListener("click", openFinalModal);
+      document.getElementById("final-modal-close-btn").addEventListener("click", closeFinalModal);
+      document.getElementById("final-modal").addEventListener("click", (e) => {
+        if (e.target.id === "final-modal") closeFinalModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (activeSpotId) closeSpotModal();
+          const finalModal = document.getElementById("final-modal");
+          if (!finalModal.classList.contains("hidden")) closeFinalModal();
+        } else if (activeSpotId && e.key === "ArrowLeft") {
+          stepSlide(-1);
+        } else if (activeSpotId && e.key === "ArrowRight") {
+          stepSlide(1);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
